@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 Celebration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 196, 0, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(255, 64, 129, 0.26), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(124, 77, 255, 0.30), transparent 48%),
+        linear-gradient(145deg, #090b1a 0%, #16112e 50%, #240d24 100%);
+    }
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    #welcome-overlay {
+      position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 1rem;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 215, 0, 0.22), transparent 55%), linear-gradient(160deg, #090814 0%, #18102b 55%, #2b0f26 100%);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    #welcome-overlay.hidden-door { opacity: 0; visibility: hidden; pointer-events: none; }
+    .door-frame {
+      position: relative; width: min(92vw, 560px); border-radius: 1.75rem; padding: 2rem 1.5rem;
+      background: rgba(15, 13, 30, 0.78); border: 1px solid rgba(255, 215, 0, 0.35);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 193, 7, 0.18);
+      backdrop-filter: blur(12px); perspective: 1200px; overflow: hidden;
+    }
+    .door-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem; }
+    .door-leaf {
+      background: linear-gradient(180deg, #3b1d4a 0%, #1f1130 100%); border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 1rem; padding: 1.25rem 0.75rem; transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: inset 0 0 24px rgba(255, 215, 0, 0.12);
+    }
+    .door-leaf.right { transform-origin: right center; }
+    #welcome-overlay.opening .door-leaf.left { transform: rotateY(-105deg); }
+    #welcome-overlay.opening .door-leaf.right { transform: rotateY(105deg); }
+    .garland { display: flex; justify-content: space-around; align-items: center; gap: 0.5rem; padding: 0.5rem 0; }
+    .bulb { width: 0.85rem; height: 1.25rem; border-radius: 9999px; animation: twinkle 1.8s infinite alternate ease-in-out; }
+    .bulb:nth-child(4n+1) { background: #ffd54f; box-shadow: 0 0 12px #ffd54f; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ff4081; box-shadow: 0 0 12px #ff4081; animation-delay: 0.35s; }
+    .bulb:nth-child(4n+3) { background: #40c4ff; box-shadow: 0 0 12px #40c4ff; animation-delay: 0.7s; }
+    .bulb:nth-child(4n+4) { background: #69f0ae; box-shadow: 0 0 12px #69f0ae; animation-delay: 1.05s; }
+    @keyframes twinkle { 0% { opacity: 0.45; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1.12); } }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    .float-slow { animation: floatSlow 3.6s ease-in-out infinite; }
+    .glass-card { background: rgba(18, 15, 36, 0.72); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px); border-radius: 1.25rem; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <section id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-heading">
+    <div class="door-frame text-center">
+      <div class="garland mb-4" aria-hidden="true"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
+      <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-amber-300 font-semibold mb-2">NYE 2027 Grand Gala</p>
+      <h1 id="welcome-heading" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-pink-400">Happy New Year</h1>
+      <p class="mt-3 text-base sm:text-lg text-slate-200 font-medium">Open the door of your new journey of 2027</p>
+      <div class="door-panels" aria-hidden="true">
+        <div class="door-leaf left flex flex-col items-center justify-center"><span class="text-2xl">✨</span><span class="text-xs uppercase tracking-widest text-amber-200 mt-1">2027</span></div>
+        <div class="door-leaf right flex flex-col items-center justify-center"><span class="text-2xl">🥂</span><span class="text-xs uppercase tracking-widest text-pink-200 mt-1">Welcome</span></div>
+      </div>
+      <button id="open-door-btn" type="button" class="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-400 to-pink-400 hover:brightness-110 active:scale-[0.98] transition shadow-lg shadow-amber-500/25 cursor-pointer"><span>🚪</span><span>Open the Door to 2027</span></button>
+    </div>
+  </section>
+  <main id="celebration-page" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <header class="glass-card p-6 sm:p-10 text-center relative overflow-hidden">
+      <div class="garland mb-6" aria-hidden="true"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-semibold mb-4 float-slow"><span>🎉</span><span>Midnight Countdown &amp; All-Night Bash</span><span>🎆</span></div>
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-pink-400">Happy New Year 2027</h1>
+      <p class="mt-3 text-base sm:text-xl text-slate-200 max-w-2xl mx-auto">Open the door of your new journey of 2027 — music, feasts, cocktails, and unforgettable memories.</p>
+      <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-xl mx-auto mt-7">
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3"><div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-amber-300">00</div><div class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300">Days</div></div>
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3"><div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-pink-300">00</div><div class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300">Hours</div></div>
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3"><div id="cd-mins" class="text-2xl sm:text-3xl font-extrabold text-sky-300">00</div><div class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300">Minutes</div></div>
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3"><div id="cd-secs" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">00</div><div class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300">Seconds</div></div>
+      </div>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <button id="burst-btn" type="button" class="px-5 py-2.5 rounded-xl font-semibold bg-gradient-to-r from-pink-500 to-amber-400 text-slate-950 hover:brightness-110 transition cursor-pointer">🎊 Launch Confetti Burst</button>
+        <button id="reopen-door-btn" type="button" class="px-5 py-2.5 rounded-xl font-semibold bg-white/10 border border-white/20 text-white hover:bg-white/15 transition cursor-pointer">🚪 Replay Welcome Door</button>
+      </div>
+    </header>
+    <section aria-label="Event Highlights" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+      <article class="glass-card p-6 border-t-4 border-t-pink-400"><div class="text-3xl mb-3">🎧</div><h2 class="text-xl font-bold text-pink-300">DJ Being On All Night</h2><p class="mt-2 text-slate-200 text-sm sm:text-base leading-relaxed">Non-stop remixes, Bollywood &amp; Punjabi bangers, EDM drops, and dancefloor anthems from dusk till dawn.</p></article>
+      <article class="glass-card p-6 border-t-4 border-t-amber-400"><div class="text-3xl mb-3">🍽️</div><h2 class="text-xl font-bold text-amber-300">Dinner Timing</h2><p class="mt-2 text-2xl font-extrabold text-white">8:30 PM – 9:00 PM</p><p class="mt-1 text-slate-300 text-sm sm:text-base">Freshly plated live counters and royal spreads served right on schedule.</p></article>
+      <article class="glass-card p-6 border-t-4 border-t-emerald-400"><div class="text-3xl mb-3">🪩</div><h2 class="text-xl font-bold text-emerald-300">Party All Night</h2><p class="mt-2 text-slate-200 text-sm sm:text-base leading-relaxed">Sparklers, neon glow props, photo booth corners, and midnight toasts to kick off 2027 in style.</p></article>
+    </section>
+    <section aria-label="Food and Drinks" class="glass-card p-6 sm:p-8 mt-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6"><div><p class="text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold">Culinary &amp; Bar Lineup</p><h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Food &amp; Cocktails</h2></div><span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-sm text-amber-200 self-start sm:self-auto">✨ Dinner: 8:30 PM – 9:00 PM</span></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-white/5 border border-amber-300/25 p-5"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-amber-300">🍛 Desi Food</h3><span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200">Signature</span></div><p class="text-sm text-slate-200 leading-relaxed">Butter chicken, paneer lababdar, dum biryani, dal makhani, tandoori starters, and warm garlic naan.</p></div>
+        <div class="rounded-2xl bg-white/5 border border-rose-300/25 p-5"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-rose-300">🥢 Chinese Food</h3><span class="text-xs px-2.5 py-0.5 rounded-full bg-rose-400/20 text-rose-200">Wok Live</span></div><p class="text-sm text-slate-200 leading-relaxed">Chilli garlic noodles, crispy honey chilli potato, Schezwan dim sum, Manchurian gravy, and spring rolls.</p></div>
+        <div class="rounded-2xl bg-white/5 border border-sky-300/25 p-5"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-sky-300">🍸 Cocktails</h3><span class="text-xs px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200">All Night</span></div><p class="text-sm text-slate-200 leading-relaxed">Midnight spritzes, mojitos, cosmopolitan, whisky sours, and crafted zero-proof mocktails.</p></div>
+      </div>
+    </section>
+    <footer class="glass-card p-6 mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left"><p class="font-bold text-white text-lg">Dress Code: Gold, Velvet &amp; Sparkle</p><p class="text-sm text-slate-300">Bring your best energy for the 2027 countdown.</p></div>
+      <button id="rsvp-btn" type="button" class="px-6 py-3 rounded-xl font-bold bg-emerald-400 text-slate-950 hover:bg-emerald-300 transition cursor-pointer">🥂 Confirm My Spot</button>
+      <div id="rsvp-status" class="w-full sm:w-auto text-center text-sm font-semibold text-emerald-300 hidden" role="status">You're on the guest list for 2027!</div>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      const overlay = document.getElementById('welcome-overlay');
+      const openDoorBtn = document.getElementById('open-door-btn');
+      const reopenDoorBtn = document.getElementById('reopen-door-btn');
+      const burstBtn = document.getElementById('burst-btn');
+      const rsvpBtn = document.getElementById('rsvp-btn');
+      const rsvpStatus = document.getElementById('rsvp-status');
+      function openDoor() {
+        overlay.classList.add('opening');
+        spawnConfettiBurst(90);
+        setTimeout(() => overlay.classList.add('hidden-door'), 650);
+      }
+      function reopenDoor() {
+        overlay.classList.remove('hidden-door');
+        requestAnimationFrame(() => overlay.classList.remove('opening'));
+      }
+      openDoorBtn.addEventListener('click', openDoor);
+      reopenDoorBtn.addEventListener('click', reopenDoor);
+      rsvpBtn.addEventListener('click', () => {
+        rsvpStatus.classList.remove('hidden');
+        rsvpBtn.textContent = '✓ Spot Confirmed';
+        spawnConfettiBurst(55);
+      });
+      const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-mins');
+      const secsEl = document.getElementById('cd-secs');
+      function updateCountdown() {
+        const diff = Math.max(0, targetDate - Date.now());
+        daysEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        hoursEl.textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
+        minsEl.textContent = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
+        secsEl.textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      const colors = ['#ffd54f', '#ff4081', '#40c4ff', '#69f0ae', '#b388ff', '#ffffff'];
+      let particles = [];
+      function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      function createParticle(burst = false) {
+        return {
+          x: Math.random() * canvas.width,
+          y: burst ? canvas.height * (0.25 + Math.random() * 0.35) : Math.random() * -canvas.height,
+          w: 6 + Math.random() * 7,
+          h: 4 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * (burst ? 9 : 2),
+          vy: burst ? -4 - Math.random() * 6 : 1.4 + Math.random() * 2.6,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.16,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 0.9
+        };
+      }
+      function seedConfetti() { particles = Array.from({ length: 85 }, () => createParticle(false)); }
+      function spawnConfettiBurst(count) {
+        for (let i = 0; i < count; i++) particles.push(createParticle(true));
+        if (particles.length > 260) particles = particles.slice(-260);
+      }
+      burstBtn.addEventListener('click', () => spawnConfettiBurst(100));
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.vx *= 0.992; p.rot += p.vRot;
+          if (p.y > canvas.height + 20) particles[i] = createParticle(false);
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        }
+        requestAnimationFrame(animateConfetti);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas(); seedConfetti(); animateConfetti();
+    })();
+  </script>
+</body>
+</html>
